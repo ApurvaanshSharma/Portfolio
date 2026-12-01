@@ -48,14 +48,13 @@ npm run lint
 
 ## Deploying (Vercel)
 
-The project is static and needs no environment variables.
+The project is static and needs no environment variables. The GitHub repository
+(`ApurvaanshSharma/Portfolio`) is connected to the Vercel project `apurvaansh-sharma`:
 
-```bash
-npx vercel login
-npx vercel --prod
-```
+- Push to `main` to deploy to production at https://apurvaansh-sharma.vercel.app.
+- Push any other branch to get a preview deploy with its own URL.
 
-Or connect the GitHub repository at vercel.com/new: every push to `main` then deploys automatically.
+To deploy straight from your machine without pushing, run `npx vercel --prod`.
 
 Optional: set `NEXT_PUBLIC_SITE_URL` (for example `https://apurvaansh.dev`) once you add a custom domain,
 so canonical URLs, the sitemap and social previews use it. Without it, Vercel's production URL is used.
