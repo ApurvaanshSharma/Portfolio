@@ -14,7 +14,7 @@ export const profile = {
   focus:
     "B.Tech CSE in Cyber Security & Digital Forensics at UPES. Working across AI-agent security, threat detection and network defense.",
   summary:
-    "Cybersecurity undergraduate building AI-agent runtime security and ML-based honeypot detection systems in Python, with a Cisco virtual internship in hybrid-cloud segmentation and a co-authored paper presented at ICACSDF 2026.",
+    "Cybersecurity undergraduate building AI-agent runtime security and ML-based honeypot detection systems in Python, with a Cisco virtual internship in hybrid-cloud segmentation and a first-author paper presented at ICACSDF 2026.",
   email: "apurvaanshsharma@gmail.com",
   linkedin: "https://www.linkedin.com/in/apurvaansh-sharma",
   github: "https://github.com/ApurvaanshSharma",
@@ -65,13 +65,14 @@ export const caseStudies: CaseStudy[] = [
     slug: "agentshield-x",
     title: "AgentShield-X",
     subtitle: "Evidence-aware runtime security framework for autonomous AI agents",
-    context: "Project, team of two",
+    context: "Project",
+    date: "Oct – Nov 2026",
     oneLiner: "A checkpoint every AI-agent tool call has to pass before it runs.",
     problem:
       "Autonomous AI agents act through tools: they read files, call APIs and run commands. If an agent is manipulated, for example through prompt injection, the damage happens at the moment a tool call executes. That moment is what AgentShield-X watches.",
     approach:
       "A runtime layer that intercepts each tool call and decides what happens next, using contextual authorization, attack correlation across the session's history, risk-based enforcement, human approval for risky actions, and a tamper-evident audit record of every decision.",
-    role: "Co-built in a team of two, from the interception layer to the evaluation and the Docker Compose packaging.",
+    role: "Built it from the interception layer to the evaluation and the Docker Compose packaging.",
     stack: ["Python", "FastAPI", "React", "Docker Compose"],
     metrics: [
       { value: "32/32", label: "scripted attacks detected" },
@@ -94,14 +95,14 @@ export const caseStudies: CaseStudy[] = [
     slug: "honeyshield",
     title: "HoneyShield",
     subtitle: "ML-based honeypot detection system",
-    context: "Project and co-authored paper",
+    context: "Project and first-author paper",
     date: "May 2026",
     oneLiner: "A model that looks at a network session and asks: is this host real, or a trap?",
     problem:
       "Honeypots such as Cowrie imitate real SSH servers so defenders can watch attackers. Learning what gives a honeypot away is useful for detecting them and for building ones that are harder to spot.",
     approach:
       "Fourteen network-flow and behavioral features engineered from Cowrie SSH honeypot logs, PCAP traces and synthetic data, forming a 4,000-sample labeled dataset. Random Forest, Logistic Regression and Decision Tree were compared with stratified 5-fold cross-validation, and the best model is served through a Flask REST API with a real-time monitoring dashboard.",
-    role: "Feature engineering, dataset, model comparison, and the Flask API and dashboard. Co-author of the paper that came out of it.",
+    role: "Feature engineering, dataset, model comparison, and the Flask API and dashboard. First author of the paper that came out of it.",
     stack: ["Python", "Scapy", "scikit-learn", "Flask", "Cowrie"],
     metrics: [
       { value: "84.56%", label: "test accuracy, Random Forest" },
@@ -113,7 +114,7 @@ export const caseStudies: CaseStudy[] = [
       "Engineered 14 network-flow and behavioral features from Cowrie SSH honeypot logs, PCAP traces and synthetic data to build a 4,000-sample labeled dataset.",
       "Compared Random Forest, Logistic Regression and Decision Tree classifiers with stratified 5-fold cross-validation; Random Forest reached 84.56% test accuracy and 93.45% ROC-AUC.",
       "Deployed via a Flask REST API (~8 ms average inference latency) with a real-time monitoring dashboard.",
-      "Presented as a paper at ICACSDF 2026 (Paper ID 591), as co-author.",
+      "Presented as a paper at ICACSDF 2026 (Paper ID 591), as first author; to appear in the IEEE conference proceedings.",
     ],
     links: [
       {
@@ -121,7 +122,7 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/ApurvaanshSharma/HoneyShield-Honeypot-Detection-tool",
       },
     ],
-    linkNote: "Paper presented at ICACSDF 2026, Paper ID 591.",
+    linkNote: "Paper presented at ICACSDF 2026, Paper ID 591; to appear in the IEEE conference proceedings.",
   },
   {
     slug: "blast-radius",
@@ -216,7 +217,7 @@ export const timeline: { year: string; entries: TimelineEntry[] }[] = [
       {
         when: "Jun 2027, expected",
         kind: "education",
-        title: "Graduating, B.Tech Computer Science Engineering",
+        title: "Graduating, B.Tech (Hons.) Computer Science Engineering",
         org: "Cyber Security and Digital Forensics, UPES Dehradun",
       },
     ],
@@ -225,12 +226,19 @@ export const timeline: { year: string; entries: TimelineEntry[] }[] = [
     year: "2026",
     entries: [
       {
+        when: "Oct – Nov 2026",
+        kind: "project",
+        title: "Built AgentShield-X",
+        org: "Runtime security for autonomous AI agents",
+        href: "#agentshield-x",
+      },
+      {
         when: "11–12 Sep 2026",
         kind: "research",
         featured: true,
         title: "HoneyShield: A Machine Learning-Based Honeypot Detection System in a Network Environment",
         org: "International Conference on Advancement of Cyber Security and Digital Forensics (ICACSDF) 2026",
-        body: ["Co-author. Presented at the conference, Paper ID 591."],
+        body: ["First author. Presented at the conference, Paper ID 591; to appear in the IEEE conference proceedings."],
       },
       {
         when: "Aug – Sep 2026",
@@ -269,6 +277,7 @@ export const timeline: { year: string; entries: TimelineEntry[] }[] = [
         kind: "certification",
         title: "Cisco Networking Academy courses",
         body: [
+          "Junior Cybersecurity Analyst Career Path",
           "Cybersecurity Essentials",
           "Introduction to Cybersecurity",
           "Exploring Networking with Cisco Packet Tracer",
@@ -283,7 +292,7 @@ export const timeline: { year: string; entries: TimelineEntry[] }[] = [
       {
         when: "Aug 2023",
         kind: "education",
-        title: "Started B.Tech Computer Science Engineering",
+        title: "Started B.Tech (Hons.) Computer Science Engineering",
         org: "Cyber Security and Digital Forensics, University of Petroleum and Energy Studies (UPES), Dehradun",
         body: ["CGPA 7.42 / 10"],
       },

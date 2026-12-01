@@ -23,7 +23,7 @@ export function Work() {
       <article id="agentshield-x" aria-labelledby="agentshield-x-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-[0.9375rem] text-steel">
           <p>
-            <span className="text-bone">Will this tool call do harm?</span> {asx.context}
+            <span className="text-bone">Will this tool call do harm?</span> {asx.context}, {asx.date}
           </p>
           <p>{asx.stack.join(", ")}</p>
         </div>
@@ -110,7 +110,7 @@ export function Work() {
               href="#experience"
               className="mt-8 block border-l-2 border-violet py-1 pl-4 transition-colors hover:text-violet"
             >
-              <span className="block text-sm text-steel">Co-authored paper</span>
+              <span className="block text-sm text-steel">First-author paper</span>
               Presented at ICACSDF 2026, Paper ID 591
             </a>
 
