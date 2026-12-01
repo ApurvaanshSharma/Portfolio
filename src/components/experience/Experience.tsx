@@ -62,7 +62,7 @@ export function Experience() {
                     <div>
                       {e.featured ? (
                         <>
-                          <p className="text-sm text-violet">Paper presented, co-author</p>
+                          <p className="text-sm text-violet">Paper presented, first author</p>
                           <h3 className="mt-2 max-w-[30ch] font-serif text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.1]">
                             {e.title}
                           </h3>
