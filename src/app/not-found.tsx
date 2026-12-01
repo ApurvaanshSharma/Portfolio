@@ -38,11 +38,11 @@ export default function NotFound() {
         </div>
       </div>
 
-      <pre aria-hidden="true" className="overflow-hidden font-mono text-[0.75rem] leading-relaxed text-steel/70">
-{`session   verdict    features   confidence
---------  ---------  ---------  ----------
-you       visitor    14/14      not a bot, probably
-this url  honeypot   14/14      very`}
+      <pre aria-hidden="true" className="overflow-x-auto font-mono text-[0.75rem] leading-relaxed text-steel/70">
+{`session   verdict   confidence
+--------  --------  -------------------
+you       visitor   not a bot, probably
+this url  honeypot  very`}
       </pre>
     </main>
   );
