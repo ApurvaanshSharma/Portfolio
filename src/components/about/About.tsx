@@ -9,7 +9,7 @@ const habits = [
   },
   {
     title: "Write it down.",
-    body: "The Cisco internship design came with a 55-page report, a 14-scenario threat model and 13 validation tests. HoneyShield turned into a co-authored paper at ICACSDF 2026.",
+    body: "The Cisco internship design came with a 55-page report, a 14-scenario threat model and 13 validation tests. HoneyShield turned into a first-author paper at ICACSDF 2026.",
     href: "#blast-radius",
   },
   {
