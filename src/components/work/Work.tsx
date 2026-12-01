@@ -190,7 +190,7 @@ export function Work() {
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>
-        <ul className="no-scrollbar -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory gap-0 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+        <ul className="no-scrollbar -mx-[var(--gutter)] mt-8 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-0 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
           {archive.map((r) => (
             <li
               key={r.name}

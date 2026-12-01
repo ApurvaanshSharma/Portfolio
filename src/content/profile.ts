@@ -356,7 +356,7 @@ export const skills: { term: string; qualifier?: string; group: SkillGroup; refs
   { term: "AWS", qualifier: "VPC, IAM, security groups; design level", group: "cloud", refs: ["blast-radius"] },
   { term: "Burp Suite", group: "tools", refs: [] },
   { term: "Cisco Packet Tracer", group: "tools", refs: ["blast-radius"] },
-  { term: "Docker", qualifier: "and Docker Compose", group: "cloud", refs: ["agentshield-x"] },
+  { term: "Docker", qualifier: "Docker Compose", group: "cloud", refs: ["agentshield-x"] },
   { term: "FastAPI", group: "dev", refs: ["agentshield-x"] },
   { term: "Flask", group: "dev", refs: ["honeyshield"] },
   { term: "Git and GitHub", group: "programming", refs: [] },
