@@ -107,13 +107,13 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       { value: "84.56%", label: "test accuracy, Random Forest" },
       { value: "93.45%", label: "ROC-AUC" },
-      { value: "~8 ms", label: "average inference latency" },
+      { value: "~10 ms", label: "average inference latency" },
       { value: "4,000", label: "labeled samples, 14 features" },
     ],
     details: [
       "Engineered 14 network-flow and behavioral features from Cowrie SSH honeypot logs, PCAP traces and synthetic data to build a 4,000-sample labeled dataset.",
       "Compared Random Forest, Logistic Regression and Decision Tree classifiers with stratified 5-fold cross-validation; Random Forest reached 84.56% test accuracy and 93.45% ROC-AUC.",
-      "Deployed via a Flask REST API (~8 ms average inference latency) with a real-time monitoring dashboard.",
+      "Deployed via a Flask REST API (~10 ms average inference latency) with a real-time monitoring dashboard.",
       "Presented as a paper at ICACSDF 2026 (Paper ID 591), as first author; to appear in the IEEE conference proceedings.",
     ],
     links: [
