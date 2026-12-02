@@ -46,6 +46,16 @@ npm run build    # production build, also type-checks
 npm run lint
 ```
 
+## Security headers
+
+`next.config.ts` sends a Content Security Policy and the usual hardening headers on every route:
+`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and
+`Cross-Origin-Opener-Policy` (Vercel adds HSTS). The CSP allows `'unsafe-inline'` scripts because
+Next.js streams page data through inline scripts and the boot script in `layout.tsx` is inline.
+The stricter nonce-based policy would force every page to render dynamically, which this static
+site doesn't need. If you add a third-party script, font, image host or analytics endpoint,
+add its origin to the matching CSP directive, or the browser will block it.
+
 ## Deploying (Vercel)
 
 The project is static and needs no environment variables. The GitHub repository
