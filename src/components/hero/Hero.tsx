@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { profile } from "@/content/profile";
+import { caseStudies, profile } from "@/content/profile";
+
+/** HoneyShield's measured latency, so the decoy hunt's last line never drifts from the case study. */
+const honeyshieldLatency = caseStudies
+  .find((c) => c.slug === "honeyshield")
+  ?.metrics.find((m) => /latency/i.test(m.label))
+  ?.value.replace("~", "about ");
 import { useFinePointer, useOnScreen, useReducedMotionPref } from "@/lib/hooks";
 import { createProbe, type FieldApi, type Probe } from "./probe";
 import { ProbeField } from "./ProbeField";
@@ -152,7 +158,7 @@ export function Hero() {
             <span aria-live="polite">
               {game.total > 0 && game.found === game.total ? (
                 <span className="text-lime">
-                  All {game.total} decoys flagged. HoneyShield makes that call in about 8 ms.
+                  All {game.total} decoys flagged.{honeyshieldLatency && ` HoneyShield makes that call in ${honeyshieldLatency}.`}
                 </span>
               ) : game.found > 0 ? (
                 <span className="text-violet">
