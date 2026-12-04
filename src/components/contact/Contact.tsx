@@ -7,7 +7,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative pb-16 pt-24 sm:pt-32">
       <div className="mx-auto max-w-[110rem] px-[var(--gutter)]">
-        <div className="grid gap-8 border-t border-hair pt-8 lg:grid-cols-12 lg:gap-6">
+        <div data-reveal="" className="grid gap-8 border-t border-hair pt-8 lg:grid-cols-12 lg:gap-6">
           <h2
             id="contact-title"
             className="w-wide max-w-[14ch] text-[clamp(2.4rem,6vw,8rem)] font-black leading-[0.86] tracking-[-0.045em] lg:col-span-8"
@@ -20,7 +20,7 @@ export function Contact() {
         </div>
 
         <div className="mt-16 grid gap-14 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-6">
+          <div data-reveal="1" className="md:col-span-6">
             <p className="text-sm text-steel">Write to me</p>
             <a
               href={`mailto:${profile.email}`}
@@ -70,7 +70,7 @@ export function Contact() {
             </ul>
           </div>
 
-          <div className="md:col-span-5 md:col-start-8">
+          <div data-reveal="2" className="md:col-span-5 md:col-start-8">
             <p className="mb-3 text-sm text-steel">Or ask the shell</p>
             <Shell />
           </div>

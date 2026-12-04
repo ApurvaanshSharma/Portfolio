@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { archive, caseStudies, nav, profile, skillGroups, skills } from "@/content/profile";
+import { startBreachDrill } from "@/components/ui/BreachDrill";
 
 type Line = { kind: "in" | "out" | "err" | "ok"; text: string; href?: string };
 
 const SECTIONS = ["top", ...nav.map((n) => n.id)];
-const COMMANDS = ["help", "whoami", "ls", "about", "work", "skills", "contact", "resume", "open", "date", "clear", "history", "sudo"];
+const COMMANDS = ["help", "whoami", "ls", "about", "work", "skills", "contact", "resume", "open", "date", "nmap", "breach", "hire", "clear", "history", "sudo"];
 
 function run(raw: string, history: string[]): Line[] | "clear" {
   const input = raw.trim();
@@ -27,6 +28,9 @@ function run(raw: string, history: string[]): Line[] | "clear" {
         out("resume      open the résumé PDF"),
         out("open <id>   jump to: " + SECTIONS.join(", ")),
         out("date        time in Dehradun"),
+        out("nmap        scan this host"),
+        out("breach      run a containment drill"),
+        out("hire        start an email to me"),
         out("clear       wipe the screen"),
       ];
     case "whoami":
@@ -76,10 +80,37 @@ function run(raw: string, history: string[]): Line[] | "clear" {
       return history.length ? history.map((h, i) => out(`${String(i + 1).padStart(3)}  ${h}`)) : [out("Nothing yet.")];
     case "clear":
       return "clear";
+    case "nmap":
+      return [
+        out("Starting scan of apurvaansh.sharma"),
+        out("PORT      STATE  SERVICE"),
+        out("22/tcp    open   curiosity"),
+        out("80/tcp    open   portfolio (you are here)"),
+        out("443/tcp   open   work          try: work"),
+        out("8443/tcp  open   resume        try: resume"),
+        out("9999/tcp  open   coffee chat   try: hire"),
+        { kind: "ok", text: "1 host up. 0 honeypots detected. Probably." },
+      ];
+    case "breach":
+      if (typeof window !== "undefined") window.setTimeout(startBreachDrill, 250);
+      return [{ kind: "ok", text: "Starting a containment drill. Press Esc to end it." }];
+    case "hire":
+      if (typeof window !== "undefined")
+        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Saw your portfolio")}`;
+      return [{ kind: "ok", text: "Good call. Opening a new email." }, out(profile.email, `mailto:${profile.email}`)];
+    case "cat":
+      return arg
+        ? [{ kind: "err", text: `${arg} is a honeypot. Your interest has been noted.` }]
+        : [out("cat what? Try: cat secrets.txt")];
     case "sudo":
+      if (args[0]?.toLowerCase() === "hire") return run("hire", history);
       return [{ kind: "err", text: "Permission denied. This attempt has been written to a tamper-evident audit log." }];
     case "rm":
-      return [{ kind: "err", text: "Blocked by policy: destructive command. A human would have to approve this." }];
+      if (typeof window !== "undefined") window.setTimeout(startBreachDrill, 350);
+      return [
+        { kind: "err", text: "Blocked by policy: destructive command. A human would have to approve this." },
+        out("Running a containment drill instead."),
+      ];
     case "echo":
       return [out(arg)];
     case "exit":

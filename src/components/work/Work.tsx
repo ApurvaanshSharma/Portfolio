@@ -20,7 +20,7 @@ export function Work() {
       deck="Three pieces of work, each built around one question a system has to answer before it acts."
     >
       {/* ---------------------------------------------------------- AgentShield-X: featured, wide */}
-      <article id="agentshield-x" aria-labelledby="agentshield-x-title">
+      <article id="agentshield-x" aria-labelledby="agentshield-x-title" data-reveal="">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-[0.9375rem] text-steel">
           <p>
             <span className="text-bone">Will this tool call do harm?</span> {asx.context}, {asx.date}
@@ -68,14 +68,14 @@ export function Work() {
             </div>
           </div>
 
-          <div className="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">
+          <div data-reveal="2" className="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">
             <InterceptPipeline />
           </div>
         </div>
       </article>
 
       {/* ---------------------------------------------------------- HoneyShield: mirrored, condensed */}
-      <article id="honeyshield" aria-labelledby="honeyshield-title" className="mt-36 sm:mt-48">
+      <article id="honeyshield" aria-labelledby="honeyshield-title" data-reveal="" className="mt-36 sm:mt-48">
         <div className="grid gap-12 md:grid-cols-12 md:gap-6">
           <div className="order-2 md:sticky md:top-28 md:order-1 md:col-span-6 md:self-start">
             <FeatureComb />
@@ -131,7 +131,7 @@ export function Work() {
       </article>
 
       {/* ---------------------------------------------------------- Cisco internship: interactive, full width */}
-      <article id="blast-radius" aria-labelledby="blast-radius-title" className="mt-36 sm:mt-48">
+      <article id="blast-radius" aria-labelledby="blast-radius-title" data-reveal="" className="mt-36 sm:mt-48">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="text-[0.9375rem] text-steel">
@@ -177,7 +177,7 @@ export function Work() {
       </article>
 
       {/* ---------------------------------------------------------- Archive */}
-      <div className="mt-36 sm:mt-48">
+      <div data-reveal="" className="mt-36 sm:mt-48">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-hair pt-6">
           <h3 className="font-serif text-[1.9rem] italic">Also on GitHub</h3>
           <a

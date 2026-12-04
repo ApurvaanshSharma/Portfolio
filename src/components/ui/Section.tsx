@@ -16,7 +16,7 @@ export function Section({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`relative py-24 sm:py-32 ${className}`}>
       <div className="mx-auto max-w-[110rem] px-[var(--gutter)]">
-        <header className="mb-14 grid gap-6 border-t border-hair pt-8 sm:mb-20 md:grid-cols-12">
+        <header data-reveal="" className="mb-14 grid gap-6 border-t border-hair pt-8 sm:mb-20 md:grid-cols-12">
           <h2
             id={`${id}-title`}
             className="w-semi text-[clamp(2.5rem,6.4vw,6.25rem)] font-extrabold leading-[0.92] tracking-[-0.03em] md:col-span-8"

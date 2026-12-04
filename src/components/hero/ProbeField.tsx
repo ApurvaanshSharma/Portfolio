@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { mulberry32, type Probe } from "./probe";
+import { mulberry32, type FieldApi, type Probe } from "./probe";
 
-type Node = { x: number; y: number; decoy: boolean; links: number[] };
+type Node = { x: number; y: number; decoy: boolean; links: number[]; flaggedAt?: number };
 type Packet = { from: number; to: number; t: number; speed: number };
 
 const LIME = "203, 255, 63";
@@ -13,15 +13,20 @@ const BONE = "231, 229, 222";
 /**
  * A quiet field of network nodes. Wherever the probe passes, links light up,
  * real hosts glow lime and decoys (honeypots) reveal themselves in violet.
+ * Decoys can be flagged with a click; flagged ones stay marked.
  */
 export function ProbeField({
   probe,
   active,
   reduced,
+  apiRef,
+  onTotals,
 }: {
   probe: React.RefObject<Probe>;
   active: boolean;
   reduced: boolean;
+  apiRef: React.RefObject<FieldApi | null>;
+  onTotals: (found: number, total: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const state = useRef<{ nodes: Node[]; packets: Packet[]; w: number; h: number; dpr: number }>({
@@ -32,6 +37,41 @@ export function ProbeField({
     dpr: 1,
   });
   const draw = useRef<(dt: number) => void>(() => {});
+  const flags = useRef<{ count: number; at: Map<number, number> }>({ count: 0, at: new Map() });
+  const report = useRef(onTotals);
+  useEffect(() => {
+    report.current = onTotals;
+  }, [onTotals]);
+
+  // Flagging: the nearest decoy within reach of the click.
+  useEffect(() => {
+    apiRef.current = {
+      flagAt(x, y, radius) {
+        const { nodes } = state.current;
+        const total = nodes.filter((n) => n.decoy).length;
+        let best = -1,
+          bestD = radius;
+        nodes.forEach((n, i) => {
+          if (!n.decoy) return;
+          const d = Math.hypot(n.x - x, n.y - y);
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        });
+        const f = flags.current;
+        if (best < 0) return { hit: null, found: f.at.size, total };
+        if (f.at.has(best)) return { hit: "again", found: f.at.size, total };
+        const now = performance.now();
+        f.at.set(best, now);
+        nodes[best].flaggedAt = now;
+        return { hit: "new", found: f.at.size, total };
+      },
+    };
+    return () => {
+      apiRef.current = null;
+    };
+  }, [apiRef]);
 
   // Build the field for the current size.
   useEffect(() => {
@@ -75,7 +115,18 @@ export function ProbeField({
         const to = nodes[from].links[Math.floor(rand() * nodes[from].links.length)];
         return { from, to, t: rand(), speed: 0.25 + rand() * 0.35 };
       });
+      // Keep flags across a resize that leaves the field the same; otherwise start over.
+      const f = flags.current;
+      if (f.count !== nodes.length) {
+        f.count = nodes.length;
+        f.at.clear();
+      }
+      f.at.forEach((t, i) => (nodes[i].flaggedAt = t));
       state.current = { nodes, packets, w, h, dpr };
+      report.current(
+        f.at.size,
+        nodes.filter((n) => n.decoy).length,
+      );
       draw.current(0);
     };
     build();
@@ -83,6 +134,11 @@ export function ProbeField({
     ro.observe(c);
     return () => ro.disconnect();
   }, []);
+
+  const reducedRef = useRef(reduced);
+  useEffect(() => {
+    reducedRef.current = reduced;
+  }, [reduced]);
 
   // Drawing.
   useEffect(() => {
@@ -153,8 +209,32 @@ export function ProbeField({
       // Nodes.
       ctx.font = `10px ${font}, monospace`;
       ctx.textBaseline = "middle";
+      const now = performance.now();
       for (const n of nodes) {
         const k = near(n.x, n.y);
+        if (n.flaggedAt !== undefined) {
+          // Flagged decoys stay marked, with a ring that ripples out once.
+          const t = (now - n.flaggedAt) / 900;
+          if (t < 1 && !reducedRef.current) {
+            ctx.strokeStyle = `rgba(${VIOLET}, ${0.8 * (1 - t)})`;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 6 + 34 * (1 - (1 - t) ** 3), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = `rgba(${VIOLET}, 0.95)`;
+          ctx.fillStyle = `rgba(${VIOLET}, 1)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          if (k > 0.18) {
+            ctx.fillStyle = `rgba(${VIOLET}, ${Math.min(1, (k - 0.18) * 2.5)})`;
+            ctx.fillText("flagged", n.x + 12, n.y);
+          }
+          continue;
+        }
         if (k <= 0) {
           ctx.fillStyle = `rgba(${BONE}, 0.32)`;
           ctx.beginPath();

@@ -3,6 +3,8 @@ import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 import { ProbeCursor } from "@/components/ui/ProbeCursor";
+import { RevealObserver } from "@/components/ui/RevealObserver";
+import { BreachDrill } from "@/components/ui/BreachDrill";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -130,6 +132,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="relative z-10">{children}</div>
 
         <ProbeCursor />
+        <RevealObserver />
+        <BreachDrill />
 
         <div className="boot" aria-hidden="true">
           <div className="boot__line" />

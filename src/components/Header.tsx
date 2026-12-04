@@ -1,13 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { motion, MotionConfig } from "motion/react";
 import { nav, profile } from "@/content/profile";
+import { useReducedMotionPref } from "@/lib/hooks";
 
+/**
+ * A compact bar that floats off the top edge, centred and sized to its
+ * content. A lime pill slides to whichever section is being read.
+ */
 export function Header() {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const reduced = useReducedMotionPref();
   const menuBtn = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
@@ -18,7 +24,11 @@ export function Header() {
       .filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        for (const e of entries) {
+          const id = e.target.id;
+          if (e.isIntersecting) setActive(id);
+          else setActive((a) => (a === id ? "" : a));
+        }
       },
       { rootMargin: "-35% 0px -60% 0px" },
     );
@@ -44,13 +54,14 @@ export function Header() {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    firstLink.current?.focus();
+    const raf = requestAnimationFrame(() => firstLink.current?.focus());
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     const btn = menuBtn.current;
     return () => {
+      cancelAnimationFrame(raf);
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
       btn?.focus();
@@ -58,108 +69,119 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        open
-          ? "border-b border-hair bg-void"
-          : scrolled
-            ? "border-b border-hair bg-void/75 backdrop-blur-md"
-            : "border-b border-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-[var(--header-h)] max-w-[110rem] items-center justify-between px-[var(--gutter)]">
-        <a
-          href="#top"
-          className="group flex items-baseline gap-3"
-          aria-label="Apurvaansh Sharma, back to the top"
-          onClick={() => setOpen(false)}
+    <MotionConfig reducedMotion={reduced ? "always" : "never"}>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
+        <div
+          className={`pointer-events-auto relative z-10 flex items-center gap-1 rounded-full border p-1.5 backdrop-blur-xl transition-[background-color,border-color] duration-500 ease-probe ${
+            open ? "border-hair-2 bg-void" : scrolled ? "border-hair-2 bg-void/70" : "border-hair bg-void/40"
+          }`}
         >
-          <span className="w-wide text-lg font-black tracking-tight transition-colors group-hover:text-lime">
-            AS
-          </span>
-          <span className="hidden text-sm text-steel sm:inline">{profile.name}</span>
-        </a>
-
-        <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex items-center gap-7 text-sm">
-            {nav.map((n) => (
-              <li key={n.id}>
-                <a
-                  href={`#${n.id}`}
-                  aria-current={active === n.id ? "true" : undefined}
-                  className="relative py-2 text-steel transition-colors hover:text-bone aria-[current]:text-bone"
-                >
-                  {n.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -bottom-0.5 left-0 h-px bg-lime transition-[width] duration-500 ease-probe ${
-                      active === n.id ? "w-full" : "w-0"
-                    }`}
-                  />
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href={profile.resume}
-                target="_blank"
-                rel="noopener"
-                className="rounded-full border border-hair-2 px-4 py-1.5 text-bone transition-colors hover:border-lime hover:text-lime"
-              >
-                Résumé
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <button
-          ref={menuBtn}
-          type="button"
-          className="-mr-2 flex items-center gap-2 p-2 text-sm md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? "Close" : "Menu"}
-          {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
-        </button>
-      </div>
-
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto bg-void px-[var(--gutter)] pb-10 pt-6 md:hidden"
-      >
-        <nav aria-label="Sections">
-          <ul className="border-t border-hair">
-            {nav.map((n, i) => (
-              <li key={n.id} className="border-b border-hair">
-                <a
-                  ref={i === 0 ? firstLink : undefined}
-                  href={`#${n.id}`}
-                  onClick={() => setOpen(false)}
-                  className="w-wide flex items-baseline justify-between py-5 text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-none tracking-tight active:text-lime"
-                >
-                  {n.label}
-                  {active === n.id && <span className="size-2 rounded-full bg-lime" aria-hidden="true" />}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-steel">
-          <a href={profile.resume} target="_blank" rel="noopener" className="text-bone underline">
-            Résumé (PDF)
+          <a
+            href="#top"
+            className="rounded-full px-3 py-2 transition-colors duration-300 hover:text-lime"
+            aria-label="Apurvaansh Sharma, back to the top"
+            onClick={() => setOpen(false)}
+          >
+            <span className="w-wide block text-sm font-black leading-5 tracking-tight">AS</span>
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
+
+          <nav aria-label="Sections" className="hidden md:block">
+            <ul className="flex items-center">
+              {nav.map((n) => {
+                const on = active === n.id;
+                return (
+                  <li key={n.id}>
+                    <a
+                      href={`#${n.id}`}
+                      aria-current={on ? "true" : undefined}
+                      className={`relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 ${
+                        on ? "text-void" : "text-steel hover:text-bone"
+                      }`}
+                    >
+                      {on && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute inset-0 rounded-full bg-lime"
+                          transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative">{n.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener"
+            className="ml-1 hidden rounded-full border border-hair-2 px-3.5 py-2 text-sm font-semibold transition-colors duration-300 hover:border-lime hover:text-lime active:scale-[0.98] md:block"
+          >
+            Résumé
           </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a href={`mailto:${profile.email}`}>Email</a>
+
+          <button
+            ref={menuBtn}
+            type="button"
+            className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-300 hover:bg-hair md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? "Close" : "Menu"}
+            <span className="burger" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
         </div>
-      </div>
-    </header>
+
+        <div
+          id="mobile-menu"
+          inert={!open}
+          data-open={open ? "" : undefined}
+          className={`fixed inset-0 z-0 overflow-y-auto bg-void/90 px-[var(--gutter)] pb-10 pt-24 backdrop-blur-2xl duration-500 ease-probe md:hidden ${
+            // Visible at once when opening (so focus can land), hidden only after the fade when closing.
+            open ? "pointer-events-auto visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"
+          }`}
+        >
+          <nav aria-label="Sections">
+            <ul className="border-t border-hair">
+              {nav.map((n, i) => (
+                <li key={n.id} className="menu-item border-b border-hair" style={{ "--i": i } as React.CSSProperties}>
+                  <a
+                    ref={i === 0 ? firstLink : undefined}
+                    href={`#${n.id}`}
+                    onClick={() => setOpen(false)}
+                    className="w-wide flex items-baseline justify-between py-5 text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-none tracking-tight active:text-lime"
+                  >
+                    {n.label}
+                    {active === n.id && <span className="size-2 rounded-full bg-lime" aria-hidden="true" />}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div
+            className="menu-item mt-8 flex flex-wrap gap-x-6 gap-y-3 text-steel"
+            style={{ "--i": nav.length } as React.CSSProperties}
+          >
+            <a href={profile.resume} target="_blank" rel="noopener" className="text-bone underline">
+              Résumé (PDF)
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href={`mailto:${profile.email}`}>Email</a>
+          </div>
+        </div>
+      </header>
+    </MotionConfig>
   );
 }

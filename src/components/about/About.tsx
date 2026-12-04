@@ -27,7 +27,7 @@ export function About() {
       deck="Notes on what I build, how I learn, and the one part of a system I keep coming back to."
     >
       <div className="grid gap-16 md:grid-cols-12 md:gap-6">
-        <div className="md:col-span-7">
+        <div data-reveal="" className="md:col-span-7">
           <p className="max-w-[24ch] font-serif text-[clamp(1.9rem,3.6vw,3.25rem)] italic leading-[1.12] tracking-[-0.01em]">
             I keep returning to the moment a system decides whether to trust something: a tool call, a login, a
             packet. That decision is where I like to build.
@@ -48,7 +48,7 @@ export function About() {
           </div>
         </div>
 
-        <aside aria-label="Margin notes" className="md:col-span-4 md:col-start-9">
+        <aside data-reveal="2" aria-label="Margin notes" className="md:col-span-4 md:col-start-9">
           <dl className="divide-y divide-hair border-y border-hair text-[0.9375rem]">
             <div className="grid grid-cols-[7.5rem_1fr] gap-4 py-4">
               <dt className="text-steel">Studying</dt>
@@ -86,11 +86,12 @@ export function About() {
       </div>
 
       <div className="mt-24">
-        <h3 className="mb-8 font-serif text-2xl italic text-steel">Three habits, with receipts</h3>
+        <h3 data-reveal="" className="mb-8 font-serif text-2xl italic text-steel">Three habits, with receipts</h3>
         <ul className="grid border-t border-hair md:grid-cols-3">
-          {habits.map((h) => (
+          {habits.map((h, i) => (
             <li
               key={h.title}
+              data-reveal={String(i + 1)}
               className="group border-b border-hair py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
             >
               <p className="w-semi text-[1.6rem] font-bold leading-tight tracking-[-0.02em]">{h.title}</p>

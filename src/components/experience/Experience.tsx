@@ -43,7 +43,7 @@ export function Experience() {
 
       <ol className="border-t border-hair">
         {timeline.map((group) => (
-          <li key={group.year} className="grid gap-4 border-b border-hair py-8 md:grid-cols-12 md:gap-6 md:py-10">
+          <li key={group.year} data-reveal="" className="grid gap-4 border-b border-hair py-8 md:grid-cols-12 md:gap-6 md:py-10">
             <p
               className="w-wide text-[clamp(2.75rem,6vw,5.5rem)] font-black leading-[0.8] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_var(--color-steel)] md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:col-span-3 md:self-start"
               aria-hidden="true"

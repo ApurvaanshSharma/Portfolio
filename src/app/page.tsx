@@ -1,5 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/hero/Hero";
+import { Marquee } from "@/components/Marquee";
+import { Tagline } from "@/components/Tagline";
 import { About } from "@/components/about/About";
 import { Work } from "@/components/work/Work";
 import { Experience } from "@/components/experience/Experience";
@@ -15,7 +17,9 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <Marquee />
         <About />
+        <Tagline />
         <Work />
         <Experience />
         <Section
@@ -23,7 +27,9 @@ export default function Home() {
           title="An index of tools."
           deck="Everything on the résumé, with a pointer to where each one was actually used. No progress bars."
         >
-          <SkillIndex />
+          <div data-reveal="1">
+            <SkillIndex />
+          </div>
         </Section>
         <Contact />
       </main>

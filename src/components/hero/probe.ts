@@ -30,3 +30,8 @@ export function mulberry32(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** What the hero can ask of the node field: flag the decoy nearest a click. */
+export type FieldApi = {
+  flagAt: (x: number, y: number, radius: number) => { hit: "new" | "again" | null; found: number; total: number };
+};
