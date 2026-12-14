@@ -88,8 +88,12 @@ export const caseStudies: CaseStudy[] = [
       "219.8 ms mean security overhead, measured in a separate 1,000-call benchmark.",
       "Packaged for local Docker Compose deployment and verified on a second Windows machine.",
     ],
-    links: [],
-    linkNote: "The repository isn't public. Email me if you'd like to know more.",
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/ApurvaanshSharma/AgentShield-X-Evidence-aware-runtime-security-for-autonomous-AI-agents",
+      },
+    ],
   },
   {
     slug: "honeyshield",
